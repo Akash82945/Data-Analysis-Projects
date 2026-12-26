@@ -3,7 +3,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 # Load Dataset
-df = pd.read_csv('data/Sales.csv')
+df = pd.read_csv('data/raw_sales.csv')
 
 
 # Print top 5 Rows/ Quick Review of Dataset

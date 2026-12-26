@@ -73,9 +73,9 @@ def generate_sales_report():
     kpi_list = [
         ["Total Revenue", f"₹{total_revenue:,.2f}"],
         ["Total Orders", f"{total_orders:,} Orders"],
-        ["Average Order Value (AOV)", f"₹{avg_order_value:,.2f}"],
+        ["Average Order Value (AOV)", f"₹{avg_order_value:,.2f} ({df['Final Amount'].count()} priced orders)"],
         ["Unique Customers", f"{unique_customers:,}"],
-        ["Highest Discount Given", f"₹{highest_discount:,.2f}"],
+        ["Highest Discount Given", f"{highest_discount:.0f}%"],
         ["Highest Selling Category", highest_selling_cat],
         ["Most Ordered Product (Qty)", f"{most_ordered_product} ({most_ordered_qty:,} Units)"],
         ["Top Customer", top_customer],

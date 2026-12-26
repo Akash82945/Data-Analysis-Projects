@@ -3,7 +3,7 @@ import pandas as pd
 
 
 # Load Dataset
-df = pd.read_csv('data/Sales.csv', skipinitialspace=True)
+df = pd.read_csv('data/raw_sales.csv', skipinitialspace=True)
 print(df.head())
 
 
@@ -17,8 +17,9 @@ print(missing_val)
 
 
 # Handle Missing Values
-df.fillna(0, inplace=True)
-print('Successfully Handle Missing Values.')
+# Missing amounts are left blank: filling them with 0 would count
+# unpriced orders as zero-value sales and lower the averages.
+print('Missing amounts kept blank.')
 
 
 # Check any duplicate Values

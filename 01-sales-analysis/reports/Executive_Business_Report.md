@@ -17,17 +17,17 @@ The analysis helps stakeholders make informed decisions related to inventory pla
 
 # 📈 Key Performance Indicators (KPIs)
 
-| Metric                     | Value                  |
-|----------------------------|------------------------|
-| Total Revenue              | ₹591,156.20            |
-| Total Orders               | 50 Orders              |
-| Average Order Value (AOV)  | ₹11,823.12             |
-| Unique Customers           | 10                     |
-| Highest Discount Given     | ₹19.00                 |
-| Highest Selling Category   | Electronics            |
-| Most Ordered Product (Qty) | Electronics (39 Units) |
-| Top Customer               | Cust_8                 |
-| Top Customer Revenue       | ₹86,086.08             |
+| Metric                     | Value                         |
+|----------------------------|-------------------------------|
+| Total Revenue              | ₹591,156.20                   |
+| Total Orders               | 50 Orders                     |
+| Average Order Value (AOV)  | ₹13,136.80 (45 priced orders) |
+| Unique Customers           | 10                            |
+| Highest Discount Given     | 19%                           |
+| Highest Selling Category   | Electronics                   |
+| Most Ordered Product (Qty) | Electronics (39 Units)        |
+| Top Customer               | Cust_8                        |
+| Top Customer Revenue       | ₹86,086.08                    |
 
 ---
 
@@ -99,7 +99,7 @@ The analysis helps stakeholders make informed decisions related to inventory pla
 | Aspect            | Finding                                                                    |
 |-------------------|----------------------------------------------------------------------------|
 | Total Performance | The business generated total sales of **₹591,156.20**.                     |
-| Order Value       | Average order value remained stable at **₹11,823.12** per transaction.     |
+| Order Value       | Average order value remained stable at **₹13,136.80** per transaction.     |
 | Customer Reach    | Unique customer base stands at **10**, indicating a healthy market spread. |
 
 ## 2. Category Performance
