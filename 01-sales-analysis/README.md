@@ -96,32 +96,12 @@ This project answers these questions through automated analysis and reporting.
 
 ```text
 01-sales-analysis/
-│
-├── data/
-│   ├── Raw_sales.csv
-│   └── Clean_sales.csv
-│
-├── src/
-│   ├── 01_data_cleaning.py
-│   ├── 02_sales_analysis.py
-│   ├── 03_data_visualization.py
-│   └── 04_business_report.py
-│
-├── visuals/
-│   ├── 01_Revenue_by_Category.png
-│   ├── 02_Monthly_Revenue_Trend.png
-│   ├── 03_Revenue_Share.png
-│   ├── 04_Top_Customers.png
-│   ├── 05_Top_Products.png
-│   └── Dashboard.png
-│
-├── reports/
-│   ├── Executive_Business_Report.md
-│   └── Executive_Business_Report.pdf
-│
+├── data/      raw_sales.csv, Clean_sales.csv
+├── src/       01 to 06, run in order
+├── visuals/   charts and dashboards
+├── reports/   Executive_Business_Report.md, data_quality_report.md
 ├── requirements.txt
 ├── LICENSE
-├── .gitignore
 └── README.md
 ```
 
@@ -186,7 +166,6 @@ The project automatically calculates:
 * Total Categories
 * Highest Selling Category
 * Top Customer
-* Top 10 Products
 * Monthly Revenue
 * Month-over-Month Growth
 * Revenue Distribution
@@ -201,7 +180,6 @@ The project generates:
 * Monthly Revenue Trend (Line Chart)
 * Revenue Share by Category (Pie Chart)
 * Top Customers
-* Top Products
 * Quantity Sold by Category
 * Revenue Distribution (Histogram)
 * Monthly Orders
@@ -226,7 +204,6 @@ The project automatically generates an Executive Business Report containing:
 Output Formats:
 
 * Markdown (.md)
-* PDF (.pdf)
 
 ---
 
@@ -256,37 +233,9 @@ Based on the analysis, the report recommends:
 
 # 📸 Project Screenshots
 
-> Add your screenshots inside the **visuals/** folder.
+![Sales dashboard](visuals/DashBoard.png)
 
-## Revenue by Category
-
-```text
-visuals/01_Revenue_by_Category.png
-```
-
-## Monthly Revenue Trend
-
-```text
-visuals/02_Monthly_Revenue_Trend.png
-```
-
-## Revenue Share
-
-```text
-visuals/03_Revenue_Share.png
-```
-
-## Top Customers
-
-```text
-visuals/04_Top_Customers.png
-```
-
-## Dashboard
-
-```text
-visuals/Dashboard.png
-```
+> Five of the 50 orders have no amount. They are left blank, so revenue and averages use the 45 priced orders.
 
 ---
 
@@ -295,13 +244,13 @@ visuals/Dashboard.png
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/01-sales-analysis.git
+git clone https://github.com/Akash82945/Data-Analysis-Projects.git
 ```
 
 Move into the project folder:
 
 ```bash
-cd 01-sales-analysis
+cd Data-Analysis-Projects/01-sales-analysis
 ```
 
 Install dependencies:
@@ -314,28 +263,13 @@ pip install -r requirements.txt
 
 # ▶️ How to Run
 
-Run Data Cleaning:
-
 ```bash
-python src/01_data_cleaning.py
-```
-
-Run Analysis:
-
-```bash
-python src/02_sales_analysis.py
-```
-
-Generate Visualizations:
-
-```bash
-python src/03_data_visualization.py
-```
-
-Generate Business Report:
-
-```bash
-python src/04_business_report.py
+python src/01_dataset_understanding.py
+python src/02_data_cleaning.py
+python src/03_data_analysis.py
+python src/04_Data_Visualization.py
+python src/05_Business_Report.py
+python src/06_Data_Quality_Report.py
 ```
 
 ---

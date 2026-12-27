@@ -3,13 +3,13 @@ import pandas as pd
 from tabulate import tabulate
 
 def generate_data_quality_report():
-    csv_path = os.path.join("data", "Sales.csv")
-    report_path = os.path.join("reports", "Data_Quality_Report.md")
+    csv_path = os.path.join("data", "raw_sales.csv")
+    report_path = os.path.join("reports", "data_quality_report.md")
     img_null_chart = "../visuals/06_Order_Amount_Distribution.png"
     
     if not os.path.exists(csv_path):
-        csv_path = "01-sales-analysis/data/Sales.csv"
-        report_path = "01-sales-analysis/reports/Data_Quality_Report.md"
+        csv_path = "01-sales-analysis/data/raw_sales.csv"
+        report_path = "01-sales-analysis/reports/data_quality_report.md"
         img_null_chart = "visuals/06_Order_Amount_Distribution.png"
 
     df = pd.read_csv(csv_path)
@@ -115,7 +115,7 @@ Below is the data distribution chart highlighting areas affected by missing tick
 
 | Configuration Item | Environment Value |
 | ------------------ | ----------------- |
-| Source Document    | Sales.csv         |
+| Source Document    | raw_sales.csv     |
 | Engine Language    | Python Script     |
 | Pipeline Library   | Pandas            |
 | Profile Target     | Markdown (.md)    |

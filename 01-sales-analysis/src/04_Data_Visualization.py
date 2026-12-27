@@ -51,7 +51,7 @@ plt.ylabel('Revenue')
 plt.legend()
 plt.grid(True)
 plt.tight_layout()
-plt.savefig('visuals/02_Monthly_Revenue_Trend_Line.')
+plt.savefig('visuals/02_Monthly_Revenue_Trend_Line')
 plt.show()
 
 
@@ -66,7 +66,7 @@ plt.title('Revenue Share by Category.(PIE)')
 plt.legend()
 plt.xticks(rotation=40, ha='right')
 plt.tight_layout()
-plt.savefig('visuals/03_Revenue_Sahre_by_Categpry.')
+plt.savefig('visuals/03_Revenue_Share_by_Category_Pie')
 plt.show()
 
 
@@ -85,7 +85,7 @@ plt.ylabel('Revenue ID')
 plt.tight_layout()
 plt.grid(True)
 plt.xticks(rotation=30)
-plt.savefig('visuals/04_Top_5_Customer')
+plt.savefig('visuals/04_Top_5_Customers')
 plt.show()
 plt.close() 
 
@@ -107,7 +107,7 @@ plt.ylabel('Quantity')
 plt.grid(True, axis='y', linestyle='--')
 plt.xticks(rotation=30)
 plt.tight_layout()
-plt.savefig('visuals/05_Quantity_sold_by_Category.')
+plt.savefig('visuals/05_Quantity_sold_by_Category')
 plt.show()
 plt.close() 
 
@@ -115,7 +115,7 @@ plt.close()
 
 # 06. Order Amount Distribution
 fig, (ax_box, ax_hist) = plt.subplots(2, sharex=True, gridspec_kw={'height_ratios':(.15,.85)}, figsize=(8,6))
-ax_box.boxplot(df['Final Amount'], vert=False)
+ax_box.boxplot(df['Final Amount'].dropna(), vert=False)
 ax_box.set_title('Order Amount Distribution Analysis')
 ax_box.axis('off')
 
@@ -152,9 +152,9 @@ axes[0,0].set_ylabel('Revenue')
 axes[0,0].tick_params(axis='x', rotation=30  )
 
 # 2. Pie Chart: Category wise Revenue
-category_sales = df.groupby('Category')['Amount_INR'].sum().reset_index()
+category_sales = df.groupby('Category')['Final Amount'].sum().reset_index()
 axes[0,1].pie(
-    category_sales['Amount_INR'], 
+    category_sales['Final Amount'], 
     labels=category_sales['Category'], 
     autopct= '%1.1f%%', 
     startangle=90
@@ -181,8 +181,8 @@ axes[1,0].hist(
     bins=10,
     edgecolor='black'
 )
-axes[1,0].set_title('Customer Revenue')
-axes[1,0].set_ylabel('Customer Count')
+axes[1,0].set_title('Orders per Customer')
+axes[1,0].set_ylabel('Number of orders')
 axes[1,0].set_xlabel('Customer ID')
 axes[1,0].tick_params(axis='x', rotation=30, labelsize=8)
 
@@ -198,7 +198,7 @@ axes[1,1].scatter(
     edgecolor='black'    
 )
 axes[1,1].set_title('Category Wise Discount.')
-axes[1,1].set_ylabel('Discount INR')
+axes[1,1].set_ylabel('Total discount (% points)')
 axes[1,1].set_xlabel('Category')
 axes[1,1].tick_params(axis='x', rotation=30)
 
@@ -206,7 +206,7 @@ axes[1,1].tick_params(axis='x', rotation=30)
 ax_qa = axes[1,2]
 ax_qa.axis('off')
 
-top_cat = category_revenue.sort_values(by='Final Amount', ascending=False)
+top_cat = category_revenue.sort_values(by='Final Amount', ascending=False).iloc[0]['Category']
 top_cust = customer_revn.iloc[0]['CustomerID']
 total_sales = df['Final Amount'].sum()
 
@@ -237,5 +237,5 @@ ax_qa.text(0.01, 0.95, qa_text, fontsize=9.5, verticalalignment='top',
 plt.tight_layout(pad=3.0)
 fig.subplots_adjust(bottom=0.12)
 
-plt.savefig('visuals/DashBoard_Chart')
+plt.savefig('visuals/DashBoard_Charts')
 plt.show()

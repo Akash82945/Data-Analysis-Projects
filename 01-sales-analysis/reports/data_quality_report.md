@@ -29,16 +29,16 @@ The process guarantees data completeness before passing variables onto productio
 | Attribute Name   | Storage Type   | Missing Records (Null %)   |   Unique Entries | Integrity Status   |
 |------------------|----------------|----------------------------|------------------|--------------------|
 | OrderID          | int64          | 0 (0.0%)                   |               50 | Pass               |
-| CustomerID       | object         | 0 (0.0%)                   |               10 | Pass               |
+| CustomerID       | str            | 0 (0.0%)                   |               10 | Pass               |
 | Salary           | int64          | 0 (0.0%)                   |               50 | Pass               |
-| OrderDate        | object         | 0 (0.0%)                   |               37 | Pass               |
-| Category         | object         | 0 (0.0%)                   |                5 | Pass               |
+| OrderDate        | str            | 0 (0.0%)                   |               37 | Pass               |
+| Category         | str            | 0 (0.0%)                   |                5 | Pass               |
 | Quantity         | int64          | 0 (0.0%)                   |                5 | Pass               |
 | Amount_INR       | float64        | 5 (10.0%)                  |               45 | Fix Needed         |
 | Discount         | int64          | 0 (0.0%)                   |                5 | Pass               |
 | Final Amount     | float64        | 5 (10.0%)                  |               45 | Fix Needed         |
-| Payment Mode     | object         | 0 (0.0%)                   |                3 | Pass               |
-| Location         | object         | 0 (0.0%)                   |                5 | Pass               |
+| Payment Mode     | str            | 0 (0.0%)                   |                3 | Pass               |
+| Location         | str            | 0 (0.0%)                   |                5 | Pass               |
 
 ---
 
@@ -80,7 +80,7 @@ Below is the data distribution chart highlighting areas affected by missing tick
 
 | Configuration Item | Environment Value |
 | ------------------ | ----------------- |
-| Source Document    | Sales.csv         |
+| Source Document    | raw_sales.csv     |
 | Engine Language    | Python Script     |
 | Pipeline Library   | Pandas            |
 | Profile Target     | Markdown (.md)    |
