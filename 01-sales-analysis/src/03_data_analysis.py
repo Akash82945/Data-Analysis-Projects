@@ -1,15 +1,15 @@
-import os
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
+from dashboard import load_data, render_dashboards, VISUALS
 
 # 1. Folders setup karna taaki error na aaye
-os.makedirs('visuals', exist_ok=True)
+VISUALS.mkdir(parents=True, exist_ok=True)
 
 # 2. Cleaned Data Load karna
 # Agar aapka data path thoda alag hai toh yahan badal sakte hain
 try:
-    df = pd.read_csv('data/Clean_sales.csv')
+    df = load_data()
     df['OrderDate'] = pd.to_datetime(df['OrderDate'])
 except FileNotFoundError:
     print("Error: 'data/Clean_sales.csv' nahi mili! Pehle cleaning script run karein.")
@@ -30,7 +30,7 @@ plt.xlabel('Category', fontsize=12)
 plt.ylabel('Revenue (INR)', fontsize=12)
 plt.xticks(rotation=45)
 plt.tight_layout()
-plt.savefig('visuals/01_Revenue_by_Category.png', dpi=300)
+plt.savefig(VISUALS / '01_Revenue_by_Category.png', dpi=300)
 plt.close()
 
 # --- CHART 2: Monthly Revenue Trend (Line Chart) ---
@@ -45,7 +45,7 @@ plt.xlabel('Months', fontsize=12)
 plt.ylabel('Revenue (INR)', fontsize=12)
 plt.grid(True, linestyle='--', alpha=0.6)
 plt.tight_layout()
-plt.savefig('visuals/02_Monthly_Revenue_Trend.png', dpi=300)
+plt.savefig(VISUALS / '02_Monthly_Revenue_Trend.png', dpi=300)
 plt.close()
 
 # --- CHART 3: Revenue Share by Category (Pie Chart) ---
@@ -54,7 +54,7 @@ plt.pie(category_revenue, labels=category_revenue.index, autopct='%1.1f%%',
         startangle=140, colors=colors_palette, wedgeprops={'edgecolor': 'white', 'linewidth': 1})
 plt.title('Percentage Revenue Share by Category', fontsize=14, fontweight='bold', pad=15)
 plt.tight_layout()
-plt.savefig('visuals/03_Revenue_Share_by_Category.png', dpi=300)
+plt.savefig(VISUALS / '03_Revenue_Share_by_Category.png', dpi=300)
 plt.close()
 
 # --- CHART 4: Top Customers (Horizontal Bar Chart) ---
@@ -65,33 +65,11 @@ plt.title('Top 10 Customers by Revenue Contribution', fontsize=14, fontweight='b
 plt.xlabel('Total Spent (INR)', fontsize=12)
 plt.ylabel('Customer ID', fontsize=12)
 plt.tight_layout()
-plt.savefig('visuals/04_Top_10_Customers.png', dpi=300)
+plt.savefig(VISUALS / '04_Top_10_Customers.png', dpi=300)
 plt.close()
 
-# --- BONUS CHART 6: Master Dashboard (Sabhi Ka Combo) ---
-fig, axes = plt.subplots(2, 2, figsize=(16, 12))
-fig.suptitle('Sales Executive Analytics Dashboard', fontsize=20, fontweight='bold', y=0.98)
 
-# Top Left: Revenue by Category
-category_revenue.plot(kind='bar', ax=axes[0,0], color=colors_palette, edgecolor='black')
-axes[0,0].set_title('Revenue by Category')
-axes[0,0].tick_params(axis='x', rotation=30)
+# Shared executive and detailed dashboards; both scripts use the same KPIs.
+render_dashboards(df)
+print('Saved executive and detailed dashboards in', VISUALS)
 
-# Top Right: Monthly Trend
-axes[0,1].plot(monthly_revenue.index, monthly_revenue.values, marker='o', color='#d62728')
-axes[0,1].set_title('Monthly Sales Trend')
-axes[0,1].grid(True, alpha=0.4)
-
-# Bottom Left: Revenue Share
-axes[1,0].pie(category_revenue, labels=category_revenue.index, autopct='%1.1f%%', colors=colors_palette, startangle=90)
-axes[1,0].set_title('Revenue % Share')
-
-# Bottom Right: Top Customers
-top_customers.head(5).plot(kind='barh', ax=axes[1,1], color='#2ca02c', edgecolor='black').invert_yaxis()
-axes[1,1].set_title('Top 5 Customers')
-
-plt.tight_layout(rect=[0, 0.03, 1, 0.95])
-plt.savefig('visuals/DashBoard.png', dpi=300)
-plt.close()
-
-print("✅ Saare visuals aur 'DashBoard.png' successfully 'visuals/' folder mein save ho gaye hain!")

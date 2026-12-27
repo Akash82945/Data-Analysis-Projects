@@ -231,11 +231,39 @@ Based on the analysis, the report recommends:
 
 ---
 
-# 📸 Project Screenshots
+# 📊 Executive & Detailed Dashboards
 
-![Sales dashboard](visuals/DashBoard.png)
+The reporting module generates a consistent executive overview and a detailed sales dashboard from `Clean_sales.csv`. The dashboard scope is January–March 2026 for the 50-order practice dataset.
 
-> Five of the 50 orders have no amount. They are left blank, so revenue and averages use the 45 priced orders.
+| KPI | Value |
+| :--- | ---: |
+| Recorded revenue | INR 591,156.20 |
+| Total orders | 50 |
+| Average order value (45 priced orders) | INR 13,136.80 |
+| Customers | 10 |
+| Total quantity | 128 units |
+| Revenue amount coverage | 90% |
+
+### Executive overview
+
+![Executive sales performance dashboard](visuals/DashBoard.png)
+
+### Detailed sales analysis
+
+![Sales composition and order behavior dashboard](visuals/DashBoard_Charts.png)
+
+> Five orders have no recorded amount. Monetary metrics exclude these orders; order, customer, payment and quantity metrics use all orders. The figures describe the practice dataset, not actual client results.
+
+### Regenerate the dashboards
+
+From the `01-sales-analysis` directory:
+
+```bash
+python src/dashboard.py
+python -m unittest discover -s tests -v
+```
+
+The existing analysis and visualization scripts also call the shared dashboard generator. Outputs remain in `visuals/`, preserving existing screenshot links.
 
 ---
 
