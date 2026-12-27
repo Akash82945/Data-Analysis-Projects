@@ -12,9 +12,9 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "Clean_sales.csv"
 VISUALS = ROOT / "visuals"
-BG, PANEL, EDGE = "#081321", "#112236", "#263d52"
-TEXT, MUTED, TEAL, BLUE, GOLD = "#f3f7fb", "#a0b5c9", "#39d5b4", "#6399f0", "#f3c57a"
-COLORS = [TEAL, BLUE, "#968be9", "#e4aa65", "#6b819c"]
+BG, PANEL, EDGE = "#eaf0f8", "#ffffff", "#c9d4e5"
+TEXT, MUTED, TEAL, BLUE, GOLD = "#1b2f4d", "#596d89", "#245fb4", "#8ea8d8", "#a85b12"
+COLORS = [TEAL, BLUE, "#725eac", "#48a29a", "#ca9758"]
 DASH_STYLE = {"font.family": "DejaVu Sans", "font.size": 10, "text.color": TEXT,
                      "axes.labelcolor": MUTED, "xtick.color": MUTED, "ytick.color": MUTED,
                      "axes.facecolor": PANEL, "figure.facecolor": BG, "savefig.facecolor": BG}
@@ -70,7 +70,7 @@ def k(v):
 
 def box(fig, x, y, w, h, fill=PANEL, edge=EDGE):
     fig.add_artist(FancyBboxPatch((x, y), w, h, transform=fig.transFigure,
-        boxstyle="round,pad=0.003,rounding_size=0.012", facecolor=fill,
+        boxstyle="round,pad=0.003,rounding_size=0.006", facecolor=fill,
         edgecolor=edge, linewidth=0.9, zorder=0))
 
 
@@ -84,7 +84,7 @@ def header(fig, title, subtitle, m):
                    boxstyle="round,pad=0,rounding_size=.003", facecolor=TEAL, edgecolor="none"))
     txt(fig, .052, .967, title, 23, weight="bold")
     txt(fig, .052, .925, subtitle, 10, MUTED)
-    txt(fig, .965, .967, "SALES INTELLIGENCE", 10, TEAL, "bold", ha="right")
+    txt(fig, .965, .967, "SALES PERFORMANCE REPORT", 10, TEAL, "bold", ha="right")
     txt(fig, .965, .925, f"{m['start']:%d %b %Y} – {m['end']:%d %b %Y}", 10, MUTED, ha="right")
 
 
@@ -166,7 +166,7 @@ def executive(df, m):
     top = m["category"].index[0]
     share = m["category"].iloc[0]/m["revenue"]*100 if m["revenue"] else 0
     location = m["locations"].index[0]
-    box(fig, .035, .060, .93, .065, "#102937", "#24564f")
+    box(fig, .035, .060, .93, .065, "#dce8f8", "#9eb8dc")
     txt(fig, .051, .092, "KEY FINDING", 10, TEAL, "bold")
     txt(fig, .165, .092, f"{top} contributes {share:.1f}% of recorded revenue; {location} leads location sales. Review demand and pricing before scaling.", 10, TEXT)
     footer(fig, m)
@@ -216,7 +216,7 @@ def detailed(df, m):
     ax.yaxis.set_major_locator(MaxNLocator(integer=True, nbins=4))
     ax.grid(axis="y", color=EDGE, alpha=.7)
     ax.set_axisbelow(True)
-    box(fig, .035, .060, .93, .065, "#102937", "#24564f")
+    box(fig, .035, .060, .93, .065, "#dce8f8", "#9eb8dc")
     txt(fig, .051, .092, "QUALITY NOTE", 10, TEAL, "bold")
     txt(fig, .165, .092, "Volume and payment charts use all orders. Monetary charts use recorded amounts only; missing revenue is not treated as zero.", 10, TEXT)
     footer(fig, m)
@@ -249,3 +249,4 @@ def render_dashboards(df=None, output_dir=VISUALS):
 if __name__ == "__main__":
     result = render_dashboards()
     print(f"Generated both dashboards | {money(result['revenue'], 2)} recorded revenue | {result['priced']}/{result['orders']} priced orders")
+

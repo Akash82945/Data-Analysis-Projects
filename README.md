@@ -233,7 +233,7 @@ Based on the analysis, the report recommends:
 
 # 📊 Executive & Detailed Dashboards
 
-The reporting module generates a consistent executive overview and a detailed sales dashboard from `Clean_sales.csv`. The dashboard scope is January–March 2026 for the 50-order practice dataset.
+The reporting module uses a cool-blue financial-reporting theme with white panels and a consistent executive overview and detailed sales dashboard from `Clean_sales.csv`. The dashboard scope is January–March 2026 for the 50-order practice dataset.
 
 | KPI | Value |
 | :--- | ---: |
